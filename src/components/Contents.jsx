@@ -1,8 +1,10 @@
 import { useState } from "react";
 
-export default function Content({ styles, editMode }) {
+export default function Content({ styles, editMode, contentRef }) {
   const [fullName, setFullName] = useState("Ne`matov Jumaboy");
-  const [address, setAddress] = useState("Uzbekistan, Fergana, Qo`shtepa tumani,Sadaf-41");
+  const [address, setAddress] = useState(
+    "Uzbekistan, Fergana, Qo`shtepa tumani, Sadaf-41"
+  );
   const [birthday, setBirthday] = useState("27.02.2004");
   const [tel, setTel] = useState("+998 (50) 107-76-60");
   const [email, setEmail] = useState("jumaboynematov280@gmail.com");
@@ -41,6 +43,7 @@ export default function Content({ styles, editMode }) {
 
   return (
     <div
+      ref={contentRef}
       style={{
         maxWidth: "500px",
         margin: "20px auto",
@@ -61,6 +64,8 @@ export default function Content({ styles, editMode }) {
       >
         {fullName}
       </h1>
+
+
       {editMode ? (
         <input
           type="text"
@@ -74,6 +79,7 @@ export default function Content({ styles, editMode }) {
           <p style={valueTextStyle}>{fullName}</p>
         </div>
       )}
+
 
       {editMode ? (
         <textarea
@@ -101,7 +107,6 @@ export default function Content({ styles, editMode }) {
           <p style={valueTextStyle}>{birthday}</p>
         </div>
       )}
-
       {editMode ? (
         <input
           type="text"

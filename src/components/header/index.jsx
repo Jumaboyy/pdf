@@ -4,6 +4,7 @@ export default function Header({
   handleFont,
   editMode,
   setEditMode,
+  generate,
 }) {
   const container = {
     display: "flex",
@@ -49,7 +50,6 @@ export default function Header({
   };
 
   const switchCircle = {
-    content: "",
     position: "absolute",
     width: "20px",
     height: "20px",
@@ -100,7 +100,7 @@ export default function Header({
           </label>
         </div>
 
-        <button style={btn}>Generate</button>
+        <button style={btn} onClick={generate}>Generate</button>
       </div>
     </header>
   );
